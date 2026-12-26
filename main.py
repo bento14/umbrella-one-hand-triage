@@ -75,6 +75,13 @@ def validate_entry(text: str) -> None:
         sys.exit("entry must be a single sentence on one line")
     if text.count(".") != 1 or not text.endswith("."):
         sys.exit("entry must be exactly one sentence ending in a full stop")
+    if "  " in text or ":" in text or ";" in text or "!" in text:
+        sys.exit("entry must be one clean sentence, no title or list marks")
+    # Criteria 1-3: the flip, the specific scene and the punch must stay.
+    for required in ("I flipped because", "in one hand",
+                     "sprinting for the bus", "got dropped."):
+        if required not in text:
+            sys.exit(f"entry is missing the required beat {required!r}")
     text.encode("utf-8")
 
 
