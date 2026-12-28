@@ -8,14 +8,15 @@ Entry for the Make.fun bounty "Your Umbrella Broke in the Rain: One
 Sentence, Its Funniest Excuse"
 ([bounty page](https://make.fun/bounty/u-zbgdsb-your-umbrella-broke-in-the-rain-one-sentence-19e775a1)).
 
-## The sentence
+## The sentence (v2)
 
-> I flipped because you held coffee, your phone, and me in one hand while sprinting for the bus, so somebody had to choose which of us got dropped.
+> I snapped in that gust because a $3 gas-station umbrella you leaned on like a cane all winter was never sold with full storm coverage.
 
-One sentence, 145 characters: not the storm's fault, but triage --
-three things, one hand, a sprint, and a drop that was coming anyway.
-Drafted from 25 candidates and gated head-to-head on the judge's five
-criteria, sliced per criterion; see `CANDIDATES.md`.
+One sentence, 134 characters: not the storm's fault, but the sale --
+price paid, a winter spent as a cane, and coverage that was never
+included. Drafted from 25 candidates and gated head-to-head against
+v1 on the judge's five criteria, sliced per criterion; see
+`CANDIDATES.md`.
 
 ## How it works
 
