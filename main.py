@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make.fun entry: "Your Umbrella Broke in the Rain: One Sentence".
+"""Make.fun entry v2: "Your Umbrella Broke in the Rain: One Sentence".
 
 The brief: one sentence, 200 characters or fewer, the shameless excuse
 the umbrella itself gives for flipping inside out or snapping in a
@@ -14,39 +14,48 @@ characters or fewer, no title, no list, no explanation. Petty, dramatic
 or wildly self-justifying is welcome; wordplay for its own sake is not.
 Gate: /output/entry.txt is UTF-8 text of 1 to 200 characters.
 
-Method (copywriter skill): 25 candidates drafted before choosing,
+Why v2 exists: v1 (coffee, phone and umbrella in one hand, sprinting for
+the bus) fell from rank 548 to 629 between rounds -- outside the 500
+practice cut. Sliced against the criteria (eval-frameworks: rubric per
+criterion, never an aggregate feeling), v1's flip is caused by grip
+triage, not the downpour (C1), it carries none of the judge's named
+details (C3), and it ends on a soft "got dropped" after a vague
+"somebody" (C4). A polish would keep the crowded owner-multitasking
+premise; v2 changes the premise.
+
+Method (copywriter skill): 25 fresh candidates drafted before choosing,
 because the first ten are the obvious ones the whole field also has --
 resigning, union rules, "not in my contract", a hundred drizzles, the
-wind made a better offer. The winner hides in the later candidates: not
-the storm at all, but triage. Three things, one hand, a sprint; the
-umbrella calmly presents flipping as the responsible allocation of a
-drop that was coming anyway. See CANDIDATES.md for the full field and
-the head-to-head gate (eval-frameworks: rubric sliced per criterion,
-never an aggregate feeling).
+wind's better offer. The winner hides late: not the storm, not the grip,
+but the purchase. A $3 gas-station umbrella, leaned on like a cane all
+winter, calmly explaining that full storm coverage was never part of
+the sale. See CANDIDATES.md for the full field, the sliced rubric and
+the head-to-head gate v2 had to pass against v1 before submitting.
 
 First draft:
 
-    I flipped because you were holding coffee, your phone, and me
-    with the same hand, and somebody had to choose which of us got
-    dropped.
+    You bought me for $3 at a gas station, leaned on me like a cane
+    all winter, and still expected full storm coverage, so yes,
+    I snapped.
 
 Second editing pass (copywriter 5-pass edit: structure, cuts, clarity,
-voice, power). Structure: the draft is all grip and no scene, so the
-sprint for the bus is added -- it is why one hand was doing three jobs,
-and it is the specific everyday detail criterion 3 asks for. Cuts:
-"were holding ... with the same hand" tightens to "held ... in one
-hand"; "and somebody" becomes "so somebody", because the flip follows
-from the grip, it does not merely accompany it. Clarity: coffee first,
-phone second, me last -- the umbrella ranks itself third in its own
-excuse, which is the shamelessness. Voice, read aloud: the list trips
-fast, the sprint clause hurries, then "somebody had to choose" slows
-into false reasonableness. Power: "dropped" lands last and does double
-duty -- the thing let go of, and the umbrella's verdict on all three.
-No wordplay, no explaining clause after the punch. Final, 145 chars:
+voice, power). Structure: the draft buries its punch mid-sentence and
+tacks the snap on at the end, so it is inverted -- the snap opens the
+sentence (criterion 1 first: the umbrella's own excuse for snapping)
+and "full storm coverage" lands last with nothing after it (criterion
+4). Cuts: the "still expected" clause goes; "was never sold with"
+carries the same grievance in consumer logic. Clarity: "in that gust"
+is added so the failure happens in the storm the judge named, not only
+in biography, and "$3" stays a numeral because it must read instantly.
+Voice, read aloud: the grievances hurry past, then the insurance phrase
+slows into false reasonableness -- sensible for half a second, which is
+criterion 2. Power: price, misuse and coverage stack three specifics
+before the punch, so the excuse sounds almost reasonable instead of
+merely cheap. No wordplay, no explaining clause. Final, 134 chars:
 
-    I flipped because you held coffee, your phone, and me in one
-    hand while sprinting for the bus, so somebody had to choose
-    which of us got dropped.
+    I snapped in that gust because a $3 gas-station umbrella you
+    leaned on like a cane all winter was never sold with full
+    storm coverage.
 """
 
 import sys
@@ -55,15 +64,16 @@ from pathlib import Path
 MAX_CHARS = 200
 OUTPUT_PATH = Path("/output/entry.txt")
 
-# The charge: three jobs, one hand, mid-sprint.
-THE_CHARGE = (
-    "I flipped because you held coffee, your phone, and me in one hand "
-    "while sprinting for the bus,"
+# The failure: snapping, in the gust the judge named.
+THE_SNAP = "I snapped in that gust because"
+# The biography: price paid, misuse suffered, all winter.
+THE_GRIEVANCE = (
+    "a $3 gas-station umbrella you leaned on like a cane all winter"
 )
-# The triage: a drop was coming; the umbrella merely allocated it.
-THE_TRIAGE = "so somebody had to choose which of us got dropped."
+# The punch: coverage was never part of the sale.
+THE_COVERAGE = "was never sold with full storm coverage."
 
-ENTRY = f"{THE_CHARGE} {THE_TRIAGE}"
+ENTRY = f"{THE_SNAP} {THE_GRIEVANCE} {THE_COVERAGE}"
 
 
 def validate_entry(text: str) -> None:
@@ -77,9 +87,10 @@ def validate_entry(text: str) -> None:
         sys.exit("entry must be exactly one sentence ending in a full stop")
     if "  " in text or ":" in text or ";" in text or "!" in text:
         sys.exit("entry must be one clean sentence, no title or list marks")
-    # Criteria 1-3: the flip, the specific scene and the punch must stay.
-    for required in ("I flipped because", "in one hand",
-                     "sprinting for the bus", "got dropped."):
+    # Criteria 1-4: the snap, the gust, the specifics and the punch stay.
+    for required in ("I snapped in that gust", "$3 gas-station",
+                     "like a cane all winter",
+                     "full storm coverage."):
         if required not in text:
             sys.exit(f"entry is missing the required beat {required!r}")
     text.encode("utf-8")
